@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#251a30">
+  <meta name="description" content="73 карточки с доказательствами для подготовки к коллоквиуму по линейной алгебре и геометрии.">
+  <title>Коллоквиум по линалу</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="questions.js"></script>
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>Коллоквиум по линалу</h1>
+      <a class="top-link" href="longread.pdf" target="_blank" rel="noopener">Сборник лекций (PDF)</a>
+    </div>
+  </header>
+  <main class="wrap study">
+    <div class="progress-panel">
+      <div class="progress-label"><span>Изучено</span><strong id="progress-label">0 из 73</strong></div>
+      <progress id="progress" max="73" value="0" aria-label="Изученные вопросы"></progress>
+    </div>
+    <details class="rules">
+      <summary>Правила коллоквиума <span class="chevron" aria-hidden="true"></span></summary>
+      <div class="rules-content">
+        <p>На подготовку дают <strong>40 минут</strong>. В билете два лёгких вопроса, один содержательный и две задачи на понимание. Каждый пункт стоит до 2 баллов, всего 10.</p>
+        <p>На первые три вопроса нужны доказательства. В задачах на понимание нужно обосновать ответ. Отвечать можно только на пункты, по которым к началу ответа есть записи. Будь готов дать определения используемых понятий.</p>
+      </div>
+    </details>
+    <nav class="tabs" aria-label="Разделы вопросов">
+      <button id="easy-tab" type="button" aria-pressed="true" aria-controls="questions">Лёгкие вопросы <span>44</span></button>
+      <button id="hard-tab" type="button" aria-pressed="false" aria-controls="questions">Содержательные вопросы <span>29</span></button>
+    </nav>
+    <section id="questions" aria-labelledby="section-title">
+      <h2 class="sr-only" id="section-title">Лёгкие вопросы</h2>
+      <div class="filters">
+        <label class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span class="sr-only">Поиск по вопросам раздела</span>
+          <input id="query" type="search" placeholder="Поиск по теме или номеру" autocomplete="off">
+        </label>
+        <label class="filter-toggle"><input type="checkbox" id="unfinished"> Только неизученные</label>
+      </div>
+      <p id="results" class="results" aria-live="polite"></p>
+      <div id="cards" class="cards"></div>
+      <noscript>Включи JavaScript, чтобы открыть карточки.</noscript>
+    </section>
+  </main>
+  <template id="card">
+    <article class="card">
+      <div class="card-meta"><span class="number"></span><span class="weeks"></span></div>
+      <h3></h3>
+      <div class="actions">
+        <button class="hint-button" type="button" aria-expanded="false">Подсказка</button>
+        <button class="proof-button" type="button" aria-expanded="false">Доказательство <span class="chevron" aria-hidden="true"></span></button>
+      </div>
+      <div class="hint-panel" hidden></div>
+      <div class="proof-panel" hidden>
+        <h4>Доказательство</h4>
+        <div class="proof-text"></div>
+        <p class="source-note"></p>
+        <div class="sources"></div>
+      </div>
+      <button class="done-button" type="button" aria-pressed="false"><span aria-hidden="true"></span><b>Изучено</b></button>
+    </article>
+  </template>
+</body>
+</html>
