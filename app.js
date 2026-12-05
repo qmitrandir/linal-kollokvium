@@ -9,18 +9,9 @@ const sectionTitle = document.querySelector('#section-title');
 const tabs = { easy: document.querySelector('#easy-tab'), hard: document.querySelector('#hard-tab') };
 const index = document.querySelector('.question-index');
 const indexLists = { easy: document.querySelector('#easy-index'), hard: document.querySelector('#hard-index') };
-const storageKey = 'linal-kollokvium-learned-v1';
-const questionsById = new Map(questions.map(question => [question.id, question]));
 const indexLinks = new Map();
-let learned = new Set();
+const learned = readLearnedQuestions();
 let group = 'easy';
-
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
-  if (Array.isArray(saved)) learned = new Set(saved.filter(id => questionsById.has(id)));
-} catch {
-  // Study controls still work in browsers that block local storage.
-}
 
 function norm(text) {
   return text.toLowerCase().replaceAll('ё', 'е').trim();
@@ -30,16 +21,6 @@ function updateProgress() {
   progress.max = questions.length;
   progress.value = learned.size;
   progressLabel.textContent = `${learned.size} из ${questions.length}`;
-}
-
-function updateIndexLink(question) {
-  const { id, number, title } = question;
-  const link = indexLinks.get(id);
-  const isLearned = learned.has(id);
-  const label = `№ ${number}. ${title}${isLearned ? ' (изучено)' : ''}`;
-  link.classList.toggle('is-learned', isLearned);
-  link.setAttribute('aria-label', label);
-  link.title = label;
 }
 
 function setupDisclosure(button, panel, id, onOpen) {
@@ -143,7 +124,7 @@ function createCard(question) {
       // The current page keeps the mark even when storage is unavailable.
     }
     setDoneLabel();
-    updateIndexLink(question);
+    updateIndexLink(indexLinks.get(id), question, learned.has(id));
     updateProgress();
     if (unfinished.checked) {
       render();
@@ -189,11 +170,8 @@ function revealQuestion(question) {
 
 for (const question of questions) {
   const item = document.createElement('li');
-  const link = document.createElement('a');
-  link.href = `#${question.id}`;
-  link.textContent = question.number;
+  const link = createIndexLink(question, `#${question.id}`, learned.has(question.id));
   indexLinks.set(question.id, link);
-  updateIndexLink(question);
   link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     revealQuestion(question).focus({ preventScroll: true });

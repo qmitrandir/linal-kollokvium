@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#251a30">
+  <meta name="description" content="Номера лёгких вопросов коллоквиума с отметками об изучении.">
+  <title>Лёгкие вопросы — Коллоквиум по линалу</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="questions.js"></script>
+  <script defer src="question-index.js"></script>
+  <script defer src="easy.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <h1>Лёгкие вопросы</h1>
+      <a class="top-link" href="index.html">Все карточки</a>
+    </div>
+  </header>
+  <main class="wrap study">
+    <div class="easy-board">
+      <div class="progress-panel">
+        <div class="progress-label"><span>Изучено</span><strong id="easy-progress-label">0 из 44</strong></div>
+        <progress id="easy-progress" max="44" value="0" aria-label="Изученные лёгкие вопросы"></progress>
+      </div>
+      <nav class="index-groups" aria-label="Лёгкие вопросы по номерам">
+        <ul id="easy-board-list"></ul>
+      </nav>
+      <noscript>Включи JavaScript, чтобы открыть список вопросов.</noscript>
+    </div>
+  </main>
+</body>
+</html>
