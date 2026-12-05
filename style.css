@@ -37,6 +37,75 @@ progress::-moz-progress-bar { background: var(--accent); }
 details[open] .chevron, .proof-button[aria-expanded=true] .chevron { transform: translateY(2px) rotate(225deg); }
 .rules-content { padding: 8px 0 0; max-width: 82ch; color: #594c65; line-height: 1.55; }
 .rules-content p { margin: 0 0 8px; }
+.study-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.question-index {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.question-index summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 720;
+}
+.question-index summary::-webkit-details-marker { display: none; }
+.question-index summary:focus-visible { outline-offset: -5px; }
+.index-groups {
+  display: grid;
+  gap: 14px;
+  padding: 0 14px 14px;
+}
+.index-groups h2 {
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 680;
+}
+.index-groups ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.index-groups a {
+  display: grid;
+  min-height: 30px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f7f3fa;
+  color: #532586;
+  font-size: .8rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.index-groups a:hover { border-color: var(--accent); }
+.index-groups a:focus-visible { outline-offset: 0; }
+.index-groups a.is-learned {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  border-color: #9dcdb5;
+  background: #d7f0e2;
+  color: #15583d;
+}
+.index-groups a.is-learned::after { content: "✓"; font-size: .65rem; }
 .tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); }
 .tabs button { border: 0; background: none; padding: 0 2px 12px; color: var(--muted); font-weight: 720; text-align: left; border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .tabs button[aria-pressed=true] { color: var(--accent); border-bottom-color: var(--accent); }
@@ -51,8 +120,9 @@ details[open] .chevron, .proof-button[aria-expanded=true] .chevron { transform: 
 .filter-toggle input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
 .results { font-size: .875rem; color: var(--muted); margin: 10px 0; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
-.card { display: flex; flex-direction: column; min-height: 168px; padding: 16px 18px 14px; background: white; border: 1px solid var(--line); border-radius: 13px; overflow-wrap: anywhere; }
+.card { display: flex; flex-direction: column; min-height: 168px; padding: 16px 18px 14px; background: white; border: 1px solid var(--line); border-radius: 13px; overflow-wrap: anywhere; scroll-margin-top: 16px; }
 .card:has(.proof-button[aria-expanded=true]) { grid-column: 1 / -1; border-color: #bda0db; }
+.card:target { outline: 2px solid #9a5fe0; outline-offset: 2px; }
 .card-meta { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .83rem; }
 .number { color: #5e318e; background: #f1e7fa; border-radius: 6px; padding: 3px 7px; font-weight: 730; white-space: nowrap; }
 h3 { margin: 10px 0 15px; font-size: 1.15rem; line-height: 1.3; letter-spacing: -.02em; }
@@ -83,6 +153,12 @@ h4 { font-size: 1rem; margin: 0 0 7px; }
 .done-button[aria-pressed=true] span { background: #236a50; color: white; border-color: #236a50; }
 .done-button[aria-pressed=true] span::after { content: "✓"; font-size: .8rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 860px) {
+  .study-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .question-index { position: static; max-height: none; }
+  .index-groups ul { grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; }
+  .index-groups a { min-height: 36px; }
+}
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 36px); }
   .cards { grid-template-columns: 1fr; gap: 10px; }

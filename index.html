@@ -31,27 +31,44 @@
         <p>На первые три вопроса нужны доказательства. В задачах на понимание нужно обосновать ответ. Отвечать можно только на пункты, по которым к началу ответа есть записи. Будь готов дать определения используемых понятий.</p>
       </div>
     </details>
-    <nav class="tabs" aria-label="Разделы вопросов">
-      <button id="easy-tab" type="button" aria-pressed="true" aria-controls="questions">Лёгкие вопросы <span>44</span></button>
-      <button id="hard-tab" type="button" aria-pressed="false" aria-controls="questions">Содержательные вопросы <span>29</span></button>
-    </nav>
-    <section id="questions" aria-labelledby="section-title">
-      <h2 class="sr-only" id="section-title">Лёгкие вопросы</h2>
-      <div class="filters">
-        <label class="search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-          <span class="sr-only">Поиск по вопросам раздела</span>
-          <input id="query" type="search" placeholder="Поиск по теме или номеру" autocomplete="off">
-        </label>
-        <label class="filter-toggle"><input type="checkbox" id="unfinished"> Только неизученные</label>
+    <div class="study-layout">
+      <details class="question-index" open>
+        <summary>Все вопросы <span class="chevron" aria-hidden="true"></span></summary>
+        <nav class="index-groups" aria-label="Переход к вопросу по номеру">
+          <div>
+            <h2 id="easy-index-title">Лёгкие</h2>
+            <ul id="easy-index" aria-labelledby="easy-index-title"></ul>
+          </div>
+          <div>
+            <h2 id="hard-index-title">Содержательные</h2>
+            <ul id="hard-index" aria-labelledby="hard-index-title"></ul>
+          </div>
+        </nav>
+      </details>
+      <div class="study-content">
+        <nav class="tabs" aria-label="Разделы вопросов">
+          <button id="easy-tab" type="button" aria-pressed="true" aria-controls="questions">Лёгкие вопросы <span>44</span></button>
+          <button id="hard-tab" type="button" aria-pressed="false" aria-controls="questions">Содержательные вопросы <span>29</span></button>
+        </nav>
+        <section id="questions" aria-labelledby="section-title">
+          <h2 class="sr-only" id="section-title">Лёгкие вопросы</h2>
+          <div class="filters">
+            <label class="search">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+              <span class="sr-only">Поиск по вопросам раздела</span>
+              <input id="query" type="search" placeholder="Поиск по теме или номеру" autocomplete="off">
+            </label>
+            <label class="filter-toggle"><input type="checkbox" id="unfinished"> Только неизученные</label>
+          </div>
+          <p id="results" class="results" aria-live="polite"></p>
+          <div id="cards" class="cards"></div>
+          <noscript>Включи JavaScript, чтобы открыть карточки.</noscript>
+        </section>
       </div>
-      <p id="results" class="results" aria-live="polite"></p>
-      <div id="cards" class="cards"></div>
-      <noscript>Включи JavaScript, чтобы открыть карточки.</noscript>
-    </section>
+    </div>
   </main>
   <template id="card">
-    <article class="card">
+    <article class="card" tabindex="-1">
       <div class="card-meta"><span class="number"></span><span class="weeks"></span></div>
       <h3></h3>
       <div class="actions">
