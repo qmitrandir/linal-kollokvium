@@ -7,11 +7,11 @@
   <meta name="description" content="73 карточки с доказательствами для подготовки к коллоквиуму по линейной алгебре и геометрии.">
   <title>Коллоквиум по линалу</title>
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="questions.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="questions.js?v=3"></script>
   <script defer src="question-index.js"></script>
   <script defer src="vendor/katex/katex.min.js"></script>
-  <script defer src="app.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <header class="top">
@@ -81,6 +81,12 @@
       </div>
       <div class="hint-panel" hidden></div>
       <div class="proof-panel" hidden>
+        <div class="proof-review" hidden>
+          <h4>Ключевая идея</h4>
+          <div class="proof-idea"></div>
+          <h4>Тезисы для ответа</h4>
+          <ol class="proof-steps"></ol>
+        </div>
         <h4>Доказательство</h4>
         <div class="proof-text"></div>
         <p class="source-note"></p>

@@ -155,6 +155,18 @@ h3 { margin: 10px 0 15px; font-size: 1.15rem; line-height: 1.3; letter-spacing: 
 .hint-panel, .proof-panel { margin-top: 13px; padding: 12px 14px; line-height: 1.58; border-radius: 8px; background: #f7f2fa; }
 .hint-panel { border-left: 3px solid #ad79dc; }
 h4 { font-size: 1rem; margin: 0 0 7px; }
+.proof-review {
+  max-width: 82ch;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border-left: 3px solid #ad79dc;
+  border-radius: 6px;
+  background: #efe5f6;
+}
+.proof-review p { margin: 0; }
+.proof-idea { margin-bottom: 9px; }
+.proof-steps { margin: 0; padding-inline-start: 1.4em; }
+.proof-steps li + li { margin-top: 3px; }
 .proof-text { max-width: 82ch; }
 .proof-text p { margin: 0 0 12px; }
 .proof-figure { margin: 4px 0 14px; max-width: 560px; }

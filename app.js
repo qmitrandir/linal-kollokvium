@@ -77,7 +77,7 @@ function createProofFigure({ path, alt, caption }) {
 }
 
 function createCard(question) {
-  const { id, number, title, weeks, hint, proof, pages, sourceNote, figure, seminars = [] } = question;
+  const { id, number, title, weeks, hint, proof, review, pages, sourceNote, figure, seminars = [] } = question;
   const card = template.content.firstElementChild.cloneNode(true);
   card.id = id;
   card.querySelector('.number').textContent = `№ ${number}`;
@@ -89,6 +89,17 @@ function createCard(question) {
   const proofText = card.querySelector('.proof-text');
   setupDisclosure(card.querySelector('.proof-button'), card.querySelector('.proof-panel'), id + '-proof', () => {
     if (proofText.hasChildNodes()) return;
+    if (review) {
+      const summary = card.querySelector('.proof-review');
+      renderProof(summary.querySelector('.proof-idea'), review.idea);
+      const steps = summary.querySelector('.proof-steps');
+      for (const step of review.steps) {
+        const item = document.createElement('li');
+        renderProof(item, step);
+        steps.append(item);
+      }
+      summary.hidden = false;
+    }
     if (figure) proofText.append(createProofFigure(figure));
     renderProof(proofText, proof);
   });
@@ -192,7 +203,13 @@ const view = document.defaultView;
 if (view.matchMedia?.('(max-width: 860px)').matches) index.open = false;
 
 function openLinkedQuestion() {
-  const question = questionsById.get(view.location?.hash.slice(1));
+  const id = view.location?.hash.slice(1);
+  if (id === 'hard') {
+    selectGroup('hard');
+    render();
+    return;
+  }
+  const question = questionsById.get(id);
   if (question) revealQuestion(question).scrollIntoView();
 }
 
